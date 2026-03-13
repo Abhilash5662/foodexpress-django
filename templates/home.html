@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>FoodExpress</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:#0f172a;
+color:white;
+}
+
+/* NAVBAR */
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 80px;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(10px);
+border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+color:#ff4d4d;
+text-decoration:none;
+}
+
+nav ul{
+display:flex;
+gap:30px;
+list-style:none;
+align-items:center;
+}
+
+nav ul li a{
+text-decoration:none;
+color:white;
+font-weight:500;
+transition:0.3s;
+}
+
+nav ul li a:hover{
+color:#ff4d4d;
+}
+
+.btn{
+background:linear-gradient(135deg,#ff4d4d,#ff884d);
+padding:8px 18px;
+border-radius:8px;
+color:white;
+}
+
+/* HERO */
+
+.hero{
+height:85vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+background:linear-gradient(135deg,#0f172a,#1e293b,#ff4d4d);
+}
+
+.hero h1{
+font-size:60px;
+margin-bottom:20px;
+}
+
+.hero p{
+font-size:20px;
+margin-bottom:40px;
+color:#e5e7eb;
+}
+
+/* ORDER BUTTON */
+
+.order-btn{
+display:inline-block;
+background:linear-gradient(135deg,#ff4d4d,#ff884d);
+padding:18px 36px;
+border-radius:14px;
+color:white;
+text-decoration:none;
+font-size:20px;
+font-weight:600;
+transition:0.4s;
+animation:pulseGlow 2.5s infinite;
+}
+
+.order-btn:hover{
+transform:translateY(-5px) scale(1.05);
+box-shadow:0 15px 35px rgba(255,77,77,0.6);
+}
+
+@keyframes pulseGlow{
+
+0%{
+box-shadow:0 0 0 rgba(255,77,77,0.5);
+}
+
+50%{
+box-shadow:0 0 35px rgba(255,77,77,0.9);
+}
+
+100%{
+box-shadow:0 0 0 rgba(255,77,77,0.5);
+}
+
+}
+
+/* CATEGORY SECTION */
+
+.container{
+padding:80px;
+}
+
+.section-title{
+font-size:32px;
+margin-bottom:40px;
+text-align:center;
+}
+
+.category-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:30px;
+}
+
+.category-card{
+background:rgba(255,255,255,0.08);
+border-radius:16px;
+padding:40px;
+text-align:center;
+text-decoration:none;
+color:white;
+border:1px solid rgba(255,255,255,0.1);
+backdrop-filter:blur(10px);
+transition:0.4s;
+}
+
+.category-card:hover{
+transform:translateY(-10px);
+box-shadow:0 15px 40px rgba(0,0,0,0.5);
+}
+
+.cat-icon{
+font-size:50px;
+margin-bottom:15px;
+}
+
+/* FOOTER */
+
+footer{
+margin-top:80px;
+padding:30px;
+text-align:center;
+background:#020617;
+color:#9ca3af;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+<a href="{% url 'home' %}" class="logo">🍔 FoodExpress</a>
+
+<ul>
+
+{% if user.is_authenticated %}
+
+<li><a href="{% url 'profile' %}">Profile</a></li>
+
+<li>
+<a href="{% url 'view_cart' %}">
+Cart ({{ cart_count }})
+</a>
+</li>
+
+<li><a href="{% url 'logout' %}">Logout</a></li>
+
+{% else %}
+
+<li><a href="{% url 'login' %}" class="btn">Login</a></li>
+<li><a href="{% url 'signup' %}" class="btn">Signup</a></li>
+
+{% endif %}
+
+</ul>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<h1>Delicious Food, Delivered To You</h1>
+
+<p>Discover premium meals from the best restaurants</p>
+
+<a href="{% url 'foods' %}" class="order-btn">
+🍔 Order Now
+</a>
+
+</section>
+
+<!-- CATEGORY SECTION -->
+
+<section class="container">
+
+<h2 class="section-title">Food Categories</h2>
+
+<div class="category-grid">
+
+{% for category in categories %}
+
+<a href="/foods/?category={{ category.id }}" class="category-card">
+
+
+
+<h3>{{ category.name }}</h3>
+
+</a>
+
+{% empty %}
+
+<p>No categories available.</p>
+
+{% endfor %}
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<p>© 2026 FoodExpress | Premium Food Delivery Experience</p>
+
+</footer>
+
+</body>
+</html>

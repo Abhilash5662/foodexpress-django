@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Orders | FoodExpress</title>
+
+<style>
+
+body{
+background:#0f172a;
+color:white;
+font-family:'Segoe UI';
+}
+
+/* CONTAINER */
+
+.container{
+max-width:800px;
+margin:80px auto;
+}
+
+/* HOME BUTTON */
+
+.top-nav{
+margin-bottom:30px;
+}
+
+.home-btn{
+background:linear-gradient(135deg,#ff4d4d,#ff884d);
+padding:10px 20px;
+border-radius:8px;
+text-decoration:none;
+color:white;
+font-weight:500;
+transition:0.3s;
+}
+
+.home-btn:hover{
+transform:translateY(-2px);
+box-shadow:0 10px 20px rgba(255,77,77,0.5);
+}
+
+/* ORDER CARD */
+
+.card{
+background:rgba(255,255,255,0.08);
+padding:25px;
+border-radius:15px;
+margin-bottom:20px;
+backdrop-filter:blur(10px);
+border:1px solid rgba(255,255,255,0.1);
+}
+
+.price{
+color:#ff4d4d;
+font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="top-nav">
+<a href="{% url 'home' %}" class="home-btn">🏠 Home</a>
+</div>
+
+<h2>My Orders</h2>
+
+{% for order in orders %}
+
+<div class="card">
+
+<p><strong>Order #{{ order.id }}</strong></p>
+
+<p class="price">Total: ₹{{ order.total_price }}</p>
+
+<p>Date: {{ order.created_at }}</p>
+<p>Status: <strong>{{ order.get_status_display }}</strong></p>
+
+</div>
+
+{% empty %}
+
+<p>No orders found.</p>
+
+{% endfor %}
+
+</div>
+
+</body>
+</html>

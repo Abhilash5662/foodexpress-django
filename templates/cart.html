@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cart | FoodExpress</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:#0f172a;
+color:white;
+}
+
+/* NAVBAR */
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 80px;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(10px);
+border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+.logo{
+font-size:26px;
+font-weight:bold;
+color:#ff4d4d;
+text-decoration:none;
+}
+
+nav ul{
+display:flex;
+gap:25px;
+list-style:none;
+}
+
+nav ul li a{
+text-decoration:none;
+color:white;
+transition:0.3s;
+}
+
+nav ul li a:hover{
+color:#ff4d4d;
+}
+
+/* PAGE */
+
+.container{
+max-width:900px;
+margin:80px auto;
+padding:20px;
+}
+
+h2{
+margin-bottom:30px;
+}
+
+/* CART CARD */
+
+.cart-card{
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(255,255,255,0.08);
+padding:20px;
+border-radius:15px;
+margin-bottom:20px;
+border:1px solid rgba(255,255,255,0.1);
+backdrop-filter:blur(10px);
+transition:0.3s;
+}
+
+.cart-card:hover{
+transform:translateY(-5px);
+box-shadow:0 15px 40px rgba(0,0,0,0.4);
+}
+
+/* FOOD INFO */
+
+.food-info{
+display:flex;
+align-items:center;
+gap:20px;
+}
+
+.food-info img{
+width:80px;
+height:80px;
+border-radius:10px;
+object-fit:cover;
+}
+
+.food-name{
+font-size:18px;
+font-weight:600;
+}
+
+/* QUANTITY */
+
+.quantity-box{
+display:flex;
+align-items:center;
+gap:10px;
+margin-top:10px;
+}
+
+.qty-btn{
+background:#ff4d4d;
+color:white;
+padding:6px 12px;
+border-radius:6px;
+text-decoration:none;
+font-size:18px;
+font-weight:bold;
+}
+
+.qty{
+font-size:18px;
+font-weight:600;
+}
+
+/* PRICE */
+
+.price{
+color:#ff4d4d;
+font-weight:bold;
+margin-top:10px;
+}
+
+/* REMOVE BUTTON */
+
+.remove-btn{
+background:#ef4444;
+border:none;
+padding:8px 14px;
+border-radius:6px;
+color:white;
+cursor:pointer;
+margin-top:10px;
+}
+
+/* TOTAL */
+
+.total-box{
+margin-top:40px;
+background:rgba(255,255,255,0.08);
+padding:25px;
+border-radius:15px;
+text-align:center;
+}
+
+.total-price{
+font-size:24px;
+color:#ff4d4d;
+margin:15px 0;
+}
+
+/* CHECKOUT BUTTON */
+
+.checkout-btn{
+background:linear-gradient(135deg,#ff4d4d,#ff884d);
+padding:12px 24px;
+border:none;
+border-radius:10px;
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.checkout-btn:hover{
+transform:scale(1.05);
+box-shadow:0 10px 25px rgba(255,77,77,0.5);
+}
+
+.empty{
+text-align:center;
+margin-top:40px;
+color:#9ca3af;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+<a href="{% url 'home' %}" class="logo">🍔 FoodExpress</a>
+
+<ul>
+
+<li><a href="{% url 'home' %}">Home</a></li>
+
+<li><a href="{% url 'foods' %}">Menu</a></li>
+
+<li><a href="{% url 'order_history' %}">Orders</a></li>
+
+</ul>
+
+</nav>
+
+<!-- CART -->
+
+<div class="container">
+
+<h2>Your Cart</h2>
+
+{% for item in cart_items %}
+
+<div class="cart-card">
+
+<div class="food-info">
+
+{% if item.food.image %}
+<img src="{{ item.food.image.url }}">
+{% endif %}
+
+<div>
+
+<p class="food-name">{{ item.food.name }}</p>
+
+<!-- QUANTITY BUTTONS -->
+
+<div class="quantity-box">
+
+<a href="{% url 'decrease_quantity' item.id %}" class="qty-btn">−</a>
+
+<span class="qty">{{ item.quantity }}</span>
+
+<a href="{% url 'increase_quantity' item.id %}" class="qty-btn">+</a>
+
+</div>
+
+<p class="price">
+₹{{ item.food.price }} × {{ item.quantity }}
+</p>
+
+</div>
+
+</div>
+
+<div>
+
+<a href="{% url 'remove_from_cart' item.id %}">
+<button class="remove-btn">Remove</button>
+</a>
+
+</div>
+
+</div>
+
+{% empty %}
+
+<p class="empty">Your cart is empty</p>
+
+{% endfor %}
+
+<!-- TOTAL -->
+
+{% if cart_items %}
+
+<div class="total-box">
+
+<h3>Total</h3>
+
+<p class="total-price">₹{{ total }}</p>
+
+<a href="{% url 'checkout' %}">
+<button class="checkout-btn">Proceed to Checkout</button>
+</a>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>
